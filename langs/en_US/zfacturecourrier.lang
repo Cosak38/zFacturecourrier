@@ -1,0 +1,50 @@
+# Dolibarr language file - Source file is en_US - zfacturecourrier
+
+#
+# Module
+#
+Module104520Name = zFacturecourrier
+Module104520Desc = Invoices to send by postal mail
+ZFcModuleDesc = Invoices to send by postal mail: alerts and a ready-to-post PDF
+ZFcModuleDescLong = For customers who want their invoices by post: a checkbox on the third-party card, alerts on invoices (card + list), and a "Facture courrier" button after validation that generates a complete PDF: cover letter + merged invoice (+ optional envelope).
+
+#
+# Extrafields
+#
+ZFcExtraTiers = Invoice by postal mail
+ZFcExtraTiersHelp = This customer wants to receive invoices by postal mail.
+ZFcExtraPdf = Mail PDF generated
+ZFcExtraPdfDate = Mail PDF generation date
+
+#
+# Setup
+#
+ZFcSetup = zFacturecourrier module setup
+ZFcMerge = Merge the invoice into the mail PDF
+ZFcMergeHelp = If enabled, the "mail" PDF contains the cover letter then the full invoice. Otherwise, only the letter is generated.
+ZFcEnvelope = Add an envelope page
+ZFcEnvelopeHelp = Adds a last page with the customer address positioned for a windowed envelope (C4/C5).
+ZFcBody = Cover letter body
+ZFcBodyHelp = Customizable with the variables {REF} (invoice ref), {DATE} (invoice date), {CLIENT} (customer name), {TOTAL_HT}, {TOTAL_TTC}, {SOCIETE} (your company). Leave empty to go back to the default text.
+ZFcSetupInfo = How it works: check "Invoice by postal mail" on a third-party card. On its validated invoices, a warning banner appears and the invoice list shows a badge. The "Facture courrier" button (visible after validation) generates the full PDF and marks the invoice as "mail prepared".
+
+#
+# Card
+#
+ZFcBuildButton = Invoice mail (PDF)
+ZFcAlertPending = This customer wants invoices by postal mail: mail PDF not generated yet.
+ZFcAlertMailed = Mail PDF generated on %s — invoice to be sent by post.
+ZFcListTitle = Mail
+ZFcPdfGenerated = Mail PDF generated: %s
+ZFcPdfTitle = Invoice mail %s
+ZFcLetterSubject = Subject: Invoice %s dated %s — Amount: %s (tax incl.)
+ZFcErrorNotValidated = The invoice must be validated to generate the mail PDF.
+ZFcErrorInvoicePdf = Unable to generate or find the invoice PDF.
+ZFcErrorCustomer = Unable to load the customer card.
+ZFcErrorSaveBody = Failed to save the letter body (%s).
+ZFcMergeNotSupported = Merging the invoice into the mail PDF is not supported by this Dolibarr version: only the letter was generated.
+
+#
+# Default letter
+#
+ZFcDefaultBody = Dear Sir or Madam,\n\nPlease find enclosed your invoice {REF} dated {DATE}, for a total amount of {TOTAL_TTC} (tax incl.).\n\nWe wish you a good receipt and remain at your disposal for any further information.\n\nYours faithfully,

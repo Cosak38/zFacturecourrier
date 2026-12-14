@@ -1,0 +1,50 @@
+# Dolibarr language file - Source file is fr_FR - zfacturecourrier
+
+#
+# Module
+#
+Module104520Name = zFacturecourrier
+Module104520Desc = Factures par courrier postal
+ZFcModuleDesc = Factures à envoyer par courrier postal : alertes et PDF prêt à poster
+ZFcModuleDescLong = Pour les clients qui veulent leurs factures par courrier : case à cocher sur la fiche tiers, alertes sur la facture (fiche + liste), et un bouton « Facture courrier » après validation qui génère un PDF complet : lettre d'envoi + facture fusionnée (+ enveloppe en option).
+
+#
+# Extrafields
+#
+ZFcExtraTiers = Facture par courrier
+ZFcExtraTiersHelp = Ce client souhaite recevoir ses factures par courrier postal.
+ZFcExtraPdf = PDF courrier généré
+ZFcExtraPdfDate = Date de génération du PDF courrier
+
+#
+# Setup
+#
+ZFcSetup = Configuration du module zFacturecourrier
+ZFcMerge = Fusionner la facture dans le PDF courrier
+ZFcMergeHelp = Si activé, le PDF « courrier » contient la lettre d'envoi puis la facture complète. Sinon, seule la lettre est générée.
+ZFcEnvelope = Ajouter une page enveloppe
+ZFcEnvelopeHelp = Ajoute une dernière page avec l'adresse du client positionnée pour une enveloppe à fenêtre (C4/C5).
+ZFcBody = Corps de la lettre d'envoi
+ZFcBodyHelp = Personnalisable avec les variables {REF} (référence facture), {DATE} (date facture), {CLIENT} (nom du client), {TOTAL_HT}, {TOTAL_TTC}, {SOCIETE} (votre société). Laissez vide pour revenir au texte par défaut.
+ZFcSetupInfo = Fonctionnement : cochez « Facture par courrier » sur la fiche d'un tiers. Sur ses factures validées, un bandeau d'alerte apparaît et la liste des factures affiche un badge 📮. Le bouton « Facture courrier » (visible après validation) génère le PDF complet et marque la facture comme « courrier préparé ».
+
+#
+# Card
+#
+ZFcBuildButton = Facture courrier (PDF)
+ZFcAlertPending = Ce client souhaite l'envoi de ses factures par courrier postal : PDF courrier pas encore généré.
+ZFcAlertMailed = PDF courrier généré le %s — facture à envoyer par la poste.
+ZFcListTitle = Courrier
+ZFcPdfGenerated = PDF courrier généré : %s
+ZFcPdfTitle = Facture courrier %s
+ZFcLetterSubject = Objet : Facture %s du %s — Montant : %s TTC
+ZFcErrorNotValidated = La facture doit être validée pour générer le PDF courrier.
+ZFcErrorInvoicePdf = Impossible de générer ou de retrouver le PDF de la facture.
+ZFcErrorCustomer = Impossible de charger la fiche du client.
+ZFcErrorSaveBody = Échec de l'enregistrement du corps de lettre (%s).
+ZFcMergeNotSupported = La fusion de la facture dans le PDF courrier n'est pas supportée par cette version de Dolibarr : seule la lettre a été générée.
+
+#
+# Default letter
+#
+ZFcDefaultBody = Madame, Monsieur,\n\nVeuillez trouver ci-joint votre facture {REF} du {DATE}, d'un montant de {TOTAL_TTC} TTC.\n\nNous vous en souhaitons bonne réception et restons à votre disposition pour toute information complémentaire.\n\nDans cette attente, nous vous prions d'agréer, Madame, Monsieur, l'expression de nos salutations distinguées.
